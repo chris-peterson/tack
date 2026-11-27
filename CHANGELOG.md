@@ -6,6 +6,7 @@
 
 - **The handoff reminder now reaches the agent, and fires after a long build log.** The reminder after a change request is opened or updated, the reminder to record an untracked URL, and the report of a merged change request or a published release were printed where only the transcript shows them; they now go into the agent's context. The handoff reminder also missed whenever anchor's announcement came ahead of a large output, and fired on a line whose body was not JSON.
 - **A control character in an announced value no longer reaches the agent.** A release tag or merge time has them removed, and a URL carrying one is ignored.
+- **`session.ended` declares `tacks` and `deliverables` as arrays.** Both have always been sent as JSON arrays, but the events page and the suite catalog listed them as strings, so a subscriber that checks a field's type before acting would skip every announcement.
 
 ### Added
 
