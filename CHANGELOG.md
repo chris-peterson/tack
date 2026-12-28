@@ -9,6 +9,7 @@
 
 ### Added
 
+- **Pinning a tack checkout with rig switches tab completion too.** `tack completions zsh --print` prints the completion script instead of installing it, and `plugin.yml` names it for rig 1.3 and later, which already switches the `tack` command.
 - **Each reaction to anchor's announcements can be turned off.** `git config --global tack.subscribe.anchor false` turns off every one, and `tack.subscribe.anchor.<entity>-<event>` one at a time, such as `tack.subscribe.anchor.cr-merged`. Set without `--global` in a repository where it doesn't fit. Each reminder ends with the command that turns it off.
 
 ## 1.10.0

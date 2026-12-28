@@ -564,7 +564,7 @@ describe("freshness", () => {
         assert.ok(payload.systemMessage);
         assert.doesNotMatch(payload.hookSpecificOutput.additionalContext, /PLEASE TELL THE USER/);
     });
-    it("stays silent for a trial pointing at a working copy that exists", () => {
+    it("stays silent for a wrapper pointing at a working copy that exists", () => {
         assert.equal(runFreshness({ target: "<dir>/src/tack/dist/cli.js" }).trim(), "");
     });
     it("stays silent in an inline session whose wrapper runs the marketplace install", () => {
@@ -602,7 +602,7 @@ describe("freshness", () => {
         });
         assert.equal(out.trim(), "");
     });
-    it("reports a trial whose working copy is gone", () => {
+    it("reports a wrapper whose working copy is gone", () => {
         // Gone is gone whoever installed it: a dangling pointer is broken however
         // it got that way, and that is where the CLI is most broken.
         const out = runFreshness({ target: "<dir>/src/tack/dist/cli.js", targetExists: false });

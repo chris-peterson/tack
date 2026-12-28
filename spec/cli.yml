@@ -354,7 +354,9 @@ commands:
   subcommands:
   - name: zsh
     usages:
-    - {}
+    - summary: Install zsh completions, or print the script
+      flags:
+      - name: --print
 - name: prompt
   subcommands:
   - name: zsh

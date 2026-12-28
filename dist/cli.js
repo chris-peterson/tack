@@ -74,7 +74,7 @@ Usage:
   tack export [--out-file <path>] [--compress]  Dump a backup to stdout (routes + repos)
   tack import <file> [--merge|--replace] [--dry-run]  Merge (default) or restore a backup
   tack install-cli [--dir <path>] [--prompt]   (also installs zsh completions; --prompt the prompt integration)
-  tack completions zsh
+  tack completions zsh [--print]     Install zsh completions, or print the script
   tack prompt zsh                    Print the zsh prompt integration (sets TACK_PROMPT_DIR)
   tack --version
   tack --help`);
@@ -1188,10 +1188,13 @@ function run() {
         case "completions": {
             const shell = rest[0];
             if (shell === "zsh") {
-                installZshCompletions();
+                if (rest.includes("--print"))
+                    process.stdout.write(ZSH_COMPLETION);
+                else
+                    installZshCompletions();
             }
             else {
-                console.error(shell ? `Unsupported shell: ${shell}` : "Usage: tack completions <shell>");
+                console.error(shell ? `Unsupported shell: ${shell}` : "Usage: tack completions <shell> [--print]");
                 console.error("Supported shells: zsh");
                 process.exit(1);
             }

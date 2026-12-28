@@ -104,15 +104,15 @@ the rest of the prerequisites (uv, docsify, shellcheck, `claude`) and names the
 recipes each one serves, so a missing tool surfaces before a recipe fails
 halfway.
 
-`just trial-on` points the `tack` on your PATH at this working copy, and
-`just trial-off` puts the installed plugin back. Both go through the CLI's own
-`install-cli`, so a trial exercises the shipped install path rather than a
-parallel one ([CLI-29a]) and ending one lands exactly what a user has.
+`rig pin` in this checkout runs it as the installed plugin: rig 1.3 or later
+switches the `tack` on your PATH and its tab completion along with the skills
+and hooks, and `rig unpin` switches them back. rig finds both commands in
+`plugin.yml`'s `cli:` block.
 
-`tack --version` tells you which you are on: a trial answers
+`tack --version` tells you which you are on: a working copy answers
 `<version>-dev.g<sha>`, an installed copy answers the bare version
-([CLI-29b]). Rebuild with `just build` to pick up edits mid-trial — the wrapper
-execs `dist/`, so a build is all a running trial needs.
+([CLI-29b]). The command runs `dist/`, so rebuild with `just build` to pick up
+edits.
 
 ## Naming Conventions
 

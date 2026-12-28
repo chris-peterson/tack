@@ -98,7 +98,7 @@ function classify(target: string | null): SurfaceState {
   const current = currentEntryPoints();
   if (current.some((p) => sameFile(target, p))) return "current";
   // Anything outside the cache that still exists is a working copy someone
-  // aimed here on purpose — a trial [CLI-29a]. Silent while the checkout is there.
+  // aimed here on purpose. Silent while the checkout is there.
   if (!target.includes(PLUGIN_CACHE)) return "dev";
   // An inline session pins its own copy for as long as it runs, and the cached
   // install it shadows is what every other session loads, so a wrapper aimed
