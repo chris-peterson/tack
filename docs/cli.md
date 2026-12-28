@@ -891,7 +891,8 @@ tack install-cli [--dir <path>] [--prompt]
 ### `tack completions`
 
 ```text
-tack completions zsh
+tack completions zsh [--print]
+    Install zsh completions, or print the script
 ```
 
 ### `tack prompt`
