@@ -177,7 +177,7 @@ Moving an existing `~/.tack` into a store is a file move: place each
 | `tack serve [--port <n>]` | Serve route documents at `http://127.0.0.1:8788/`: index, one route, one group; re-read from disk on every request. HTML or JSON by `Accept`; a route's title and description are editable from the page, and a page on another origin can do either once its origin is in `allowed_origins` in `~/.config/tack/config.yaml`. Route and tack pages show stats: session prompts, active time and tokens from Claude Code transcripts, and each change request's or commit's size, plus a change request's time to merge, from `gh`/`glab` |
 | `tack serve install\|uninstall\|status` | Manage an opt-in supervised server (launchd on macOS, systemd on Linux) |
 | `tack install-cli [--dir <path>] [--prompt]` | Install `tack` wrapper on PATH + zsh completions (plugin install); `--prompt` adds the prompt integration |
-| `tack completions zsh` | Install zsh completion script |
+| `tack completions zsh [--print]` | Install the zsh completion script, or print it |
 | `tack prompt zsh` | Print the zsh prompt integration, which keeps `TACK_PROMPT_DIR` set to the repo label and the path inside it |
 | `tack repo label [<path>\|<key>] [--json]` | Print the shortest label that tells a repo apart from the others you work in (default: the current checkout) |
 
@@ -225,9 +225,11 @@ dependencies on a checkout that hasn't got `node_modules` yet. `just check` is
 what to run when a recipe fails for a reason that isn't your code, since it
 names the missing tool instead of leaving you to read a stack trace.
 
-To run your working copy as the installed CLI, `just trial-on` puts it on your
-PATH and `just trial-off` puts the published build back. `tack --version`
-answers `<version>-dev.g<sha>` while you're trialling.
+To run your working copy as the installed plugin, pin it with
+[rig](https://chris-peterson.github.io/rig) 1.3 or later: `rig pin` in the
+checkout switches the `tack` on your PATH, its tab completion, and the plugin's
+skills and hooks, and `rig unpin` switches them back. `tack --version` answers
+`<version>-dev.g<sha>` while the checkout is pinned.
 
 Build order, the CI gates, and how generated artifacts are projected are in
 [`AGENTS.md`](AGENTS.md).

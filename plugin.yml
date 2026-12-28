@@ -177,6 +177,7 @@ docs:
 # the runtime dependencies in place.
 cli:
   invoke: bin/tack
+  completions: bin/tack completions zsh --print
   engine: usage-lines
   manifest: spec/cli.yml
   lede: |

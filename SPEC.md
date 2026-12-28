@@ -619,8 +619,10 @@ the global usage text.
 `--json` is passed, the CLI shall output the result as JSON instead of the
 default text format.
 
-**[CLI-19]** `tack completions <shell>` — When invoked, the CLI shall install
-shell tab completions. Supported shells: `zsh`.
+**[CLI-19]** `tack completions <shell> [--print]` — When invoked, the CLI shall
+install shell tab completions. With `--print`, it shall write the completion
+script to stdout and install nothing, so a tool that manages the installed file
+can read the script. Supported shells: `zsh`.
 
 **[CLI-19a]** `tack install-cli [--dir <path>]` — In addition to dropping the
 `tack` wrapper on PATH, the CLI shall install the zsh completion script (the
@@ -728,20 +730,11 @@ highest-numbered.
 the `version` field of `.claude-plugin/plugin.json` (resolved from the
 plugin root) and exit zero.
 
-**[CLI-29a]** A working copy shall be runnable as the installed `tack` for the
-length of a trial, so a change is dogfooded before it ships. Running
-`install-cli` from a working copy's own build points the wrapper there —
-`resolveSource` prefers the plugin shim only when `CLAUDE_PLUGIN_ROOT` names
-one — so a trial uses the same install path a release does rather than a
-parallel one. `just trial-off` ends the trial by running the highest installed
-version's own `install-cli`, so it lands exactly what a user has rather than a
-wrapper the script hand-wrote.
-
 **[CLI-29b]** The CLI shall treat itself as a dev build when a `.git` entry
 exists at its own package root, and `--version` ([CLI-29]) shall then report
 the manifest version followed by `-dev.g<short-sha>`, appending `.dirty` where
 the tree differs from that commit. Both copies otherwise report the same
-manifest version, so nothing distinguishes a trial ([CLI-29a]) from the
+manifest version, so nothing distinguishes a working copy from the
 release it shadows — which is the question `--version` is asked to settle. The
 marker shall be derived from the module's own location rather than
 `CLAUDE_PLUGIN_ROOT`: the env var names the plugin Claude Code loaded, not the
@@ -1194,7 +1187,7 @@ reaches this install.
 **[HOOK-01a]** A wrapper whose target is missing shall be reported whatever
 installed it — a dangling entry point is broken however it got that way, and is
 where the CLI is most broken. A wrapper aimed at a target that exists outside
-the plugin cache is a trial ([CLI-29a]) and shall stay silent; one aimed at
+the plugin cache is a working copy and shall stay silent; one aimed at
 another version inside the cache is drift and shall be reported.
 
 **[HOOK-01b]** The finding shall be emitted on both hook channels: a one-line

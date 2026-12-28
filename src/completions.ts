@@ -203,7 +203,7 @@ _tack() {
     'export:Dump a backup to stdout (routes + repos)'
     'import:Merge or restore a backup'
     'install-cli:Drop a tack wrapper on PATH'
-    'completions:Output shell completion script'
+    'completions:Install or print the shell completion script'
     'prompt:Print the zsh prompt integration'
     'help:Show usage'
   )
@@ -516,9 +516,10 @@ _tack() {
       esac
       ;;
     completions)
-      # tack completions <shell>
+      # tack completions <shell> [--print]
       case "$CURRENT" in
         3) compadd zsh ;;
+        4) compadd -- --print ;;
       esac
       ;;
   esac

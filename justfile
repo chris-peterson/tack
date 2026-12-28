@@ -76,10 +76,10 @@ validate-schema: build
 completions-check:
     node scripts/check-completions.mjs
 
-# Lint the shell half of the plugin (hooks, the URL library, the trial helper)
+# Lint the shell half of the plugin (hooks and the shared scripts)
 [group('build and test')]
 lint-shell:
-    shellcheck hooks/*.sh scripts/lib-url.sh scripts/notes.sh scripts/trial-off.sh
+    shellcheck hooks/*.sh scripts/lib-url.sh scripts/notes.sh
 
 # Everything build.yml's `ts` job runs — build, test, verify completions
 [group('build and test')]
@@ -107,19 +107,6 @@ docs:
 [group('docs')]
 spec:
     @cat SPEC.md
-
-# Point the `tack` on your PATH at this working copy, until `just trial-off`
-[group('use it locally')]
-trial-on: build
-    @node dist/cli.js install-cli
-    @echo
-    @echo "Trialling $(node dist/cli.js --version) from $(pwd)."
-    @echo "Rebuild with \`just build\` to pick up edits; \`just trial-off\` to revert."
-
-# Put the published plugin build back on your PATH
-[group('use it locally')]
-trial-off:
-    @bash scripts/trial-off.sh
 
 # Launch an interactive Claude Code session with this working copy loaded
 [group('use it locally')]

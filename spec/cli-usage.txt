@@ -47,7 +47,7 @@ Usage:
   tack export [--out-file <path>] [--compress]  Dump a backup to stdout (routes + repos)
   tack import <file> [--merge|--replace] [--dry-run]  Merge (default) or restore a backup
   tack install-cli [--dir <path>] [--prompt]   (also installs zsh completions; --prompt the prompt integration)
-  tack completions zsh
+  tack completions zsh [--print]     Install zsh completions, or print the script
   tack prompt zsh                    Print the zsh prompt integration (sets TACK_PROMPT_DIR)
   tack --version
   tack --help

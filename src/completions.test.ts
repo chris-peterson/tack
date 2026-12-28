@@ -1,8 +1,9 @@
 import { test, describe } from "node:test";
 import assert from "node:assert";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdtempSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { ZSH_COMPLETION } from "./completions.js";
 
@@ -17,6 +18,20 @@ describe("the completion script's view of the store", () => {
   test("globs route files across years rather than reading one directory", () => {
     assert.match(ZSH_COMPLETION, /\/\*\/routes\/\*\.yaml/);
     assert.doesNotMatch(ZSH_COMPLETION, /\.tack\}\/routes/);
+  });
+});
+
+describe("tack completions zsh --print", () => {
+  test("prints the script and installs nothing [CLI-19]", () => {
+    const home = mkdtempSync(join(tmpdir(), "tack-print-"));
+    const cli = join(dirname(fileURLToPath(import.meta.url)), "cli.js");
+    const out = execFileSync(process.execPath, [cli, "completions", "zsh", "--print"], {
+      encoding: "utf-8",
+      env: { ...process.env, HOME: home, TACK_HOME: join(home, ".tack") },
+    });
+    assert.equal(out, ZSH_COMPLETION);
+    assert.ok(out.startsWith("#compdef tack\n"));
+    assert.deepEqual(readdirSync(home), []);
   });
 });
 
